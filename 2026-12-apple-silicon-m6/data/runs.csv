@@ -1,0 +1,16 @@
+app,machine,run,build_id,cores_available,build_seconds,tooling_seconds,npm_seconds,pods_seconds
+xcodebenchmark,m6,1,6b112aeb27968787444516ad,11,151.959,,,
+xcodebenchmark,m6,2,6b112bea004f877a0ba27e12,11,163.703,,,
+xcodebenchmark,m6,3,6b112cfbc7f8429bda1641a7,11,153.106,,,
+xcodebenchmark,m6,4,6b112e94689c43471d8250bd,11,154.212,,,
+xcodebenchmark,m6,5,6b112f930cc78eb2d357c044,11,163.165,,,
+signal,m6,1,6b112df720d9e88c5fd90e10,11,107,,,
+signal,m6,2,6b112f934ae6cf6eb7eb0580,11,118,,,
+signal,m6,3,6b1131290841aa90b878a3f7,11,110,,,
+signal,m6,4,6b11325e7239622af7c81630,11,118,,,
+signal,m6,5,6b113356ad19c74d65301526,11,115,,,
+expensify,m6,1,6b112df7f76af6b8c55f75c8,11,374,3,93,127
+expensify,m6,2,6b113129039288a7de84e569,11,368,4,114,127
+expensify,m6,3,6b113129f9a094d332c969ab,11,384,3,104,159
+expensify,m6,4,6b1134527f784a66586eb0fd,11,358,4,101,134
+expensify,m6,5,6b1134522a3f49c105fe50f2,11,382,4,98,128
