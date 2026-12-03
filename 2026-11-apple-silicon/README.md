@@ -32,7 +32,7 @@ Apps: [XcodeBenchmark](apps/xcodebenchmark.md), [Signal iOS](apps/signal-ios.md)
 |---|---|---|
 | Mac mini M2 (`mac_mini_m2`) | 7 | 12 GB |
 | Mac mini M4 (`mac_mini_m4`) | 9 | 16 GB |
-| Mac mini M4 Pro (default machine, no `instance_type`) | 13 | 32 GB |
+| Mac mini M4 Pro | 13 | 32 GB |
 | Mac Studio M4 Max (`mac_studio_m4_max`) | 15 | 32 GB |
 
 Confirm the chip in the "Environment info" step of each build log.
