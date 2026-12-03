@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the static results page (docs/index.html) from data/runs.csv.
+"""Generate the static results page (docs/index.html) from data/runs.csv of this folder and of 2026-12-apple-silicon-m6.
 
 Usage: python3 tools/build_site.py
 No dependencies. The output is a single self-contained HTML file with inline SVG charts.
@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent          # 2026-11-apple-silicon/
 OUT = ROOT.parent / "docs" / "index.html"
 REPO = "https://github.com/codemagic-ci-cd/codemagic-build-speeds-benchmarks/blob/main/2026-11-apple-silicon"
+REPO_M6 = "https://github.com/codemagic-ci-cd/codemagic-build-speeds-benchmarks/blob/main/2026-12-apple-silicon-m6"
+DATA = [ROOT / "data" / "runs.csv", ROOT.parent / "2026-12-apple-silicon-m6" / "data" / "runs.csv"]
 
 APPS = [
     ("xcodebenchmark", "XcodeBenchmark", "Clean build of a 42-CocoaPods project, compile only."),
@@ -22,6 +24,7 @@ APPS = [
 MACHINES = [  # key, name, vCPU seen by the build, RAM
     ("m2", "Mac mini M2", 7, 12),
     ("m4", "Mac mini M4", 9, 16),
+    ("m6", "Mac mini M6", 11, 8),
     ("m4-pro", "Mac mini M4 Pro", 13, 32),
     ("m4-max", "Mac Studio M4 Max", 15, 32),
 ]
@@ -37,12 +40,13 @@ def fmt(s):
 
 def load():
     runs = defaultdict(list)
-    with open(ROOT / "data" / "runs.csv", newline="") as f:
-        for row in csv.DictReader(f):
-            if row["run"] == "smoke" or not row["build_seconds"]:
-                continue
-            key = (row["app"], row["machine"])
-            runs[key].append(float(row["build_seconds"]))
+    for path in DATA:
+        with open(path, newline="") as f:
+            for row in csv.DictReader(f):
+                if row["run"] == "smoke" or not row["build_seconds"]:
+                    continue
+                key = (row["app"], row["machine"])
+                runs[key].append(float(row["build_seconds"]))
     return runs
 
 
@@ -111,7 +115,7 @@ def main():
     runs = load()
     S = {k: stats(v) for k, v in runs.items()}
 
-    # headline tiles: Mac mini M4 Pro (the default machine) and its speedup over M2 and M4
+    # headline tiles: Mac mini M4 Pro and its speedup over M2 and M4
     tiles = []
     for app, label, _ in APPS:
         st, m2, m4 = S.get((app, "m4-pro")), S.get((app, "m2")), S.get((app, "m4"))
@@ -140,15 +144,15 @@ def main():
 
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codemagic Apple silicon build speeds, November 2026</title>
-<meta name="description" content="Build times for Mac mini M2, M4, M4 Pro and Mac Studio M4 Max on Codemagic, measured on three open-source iOS projects.">
+<title>Codemagic Apple silicon build speeds</title>
+<meta name="description" content="Build times for Mac mini M2, M4, M6, M4 Pro and Mac Studio M4 Max on Codemagic, measured on three open-source iOS projects.">
 <style>
 @font-face {{ font-family:Metropolis; font-weight:400; font-style:normal; font-display:swap; src:url(assets/Metropolis-400.woff2) format('woff2') }}
 @font-face {{ font-family:Metropolis; font-weight:500; font-style:normal; font-display:swap; src:url(assets/Metropolis-500.woff2) format('woff2') }}
 @font-face {{ font-family:Metropolis; font-weight:600; font-style:normal; font-display:swap; src:url(assets/Metropolis-600.woff2) format('woff2') }}
 @font-face {{ font-family:Metropolis; font-weight:700; font-style:normal; font-display:swap; src:url(assets/Metropolis-700.woff2) format('woff2') }}
 :root {{ --bg:#fff; --fg:#000626; --body:#06225D; --mut:#5a6a8f; --line:#dfe5f3; --card:#f4f7ff; --blue:#0031EA; --acc:#0031EA;
-  --m2:#00CEFF; --m4:#008BF7; --m4-pro:#0031EA; --m4-max:#FE19FF; }}
+  --m2:#00CEFF; --m4:#008BF7; --m4-pro:#0031EA; --m6:#00B37E; --m4-max:#FE19FF; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg:#000626; --fg:#f2f5ff; --body:#c9d4f5; --mut:#8c9bc4; --line:#1a2552; --card:#0a1236; --acc:#5aa9ff; --m4-pro:#4d7bff; }} }}
 * {{ box-sizing:border-box }}
 body {{ margin:0; background:var(--bg); color:var(--body); font:16px/1.6 Metropolis,"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif }}
@@ -177,21 +181,21 @@ h2 {{ color:var(--fg); font-size:1.6rem; font-weight:500; margin:56px 0 4px }} h
 .grid {{ stroke:var(--line); stroke-width:1 }} .tick, .sub {{ fill:var(--mut); font-size:11px }} .lbl {{ fill:var(--fg); font-size:13px; font-weight:600 }}
 .mval {{ fill:var(--fg); font-size:12px; font-weight:600 }} .chip {{ fill:var(--fg); font-size:15px; font-weight:700 }}
 .pill {{ stroke-width:12; stroke-linecap:round; opacity:.28 }} .dot {{ stroke:var(--bg); stroke-width:1.5 }} .med {{ stroke:var(--bg); stroke-width:3 }}
-.p-m2 {{ stroke:var(--m2) }} .p-m4 {{ stroke:var(--m4) }} .p-m4-pro {{ stroke:var(--m4-pro) }} .p-m4-max {{ stroke:var(--m4-max) }}
-.d-m2 {{ fill:var(--m2) }} .d-m4 {{ fill:var(--m4) }} .d-m4-pro {{ fill:var(--m4-pro) }} .d-m4-max {{ fill:var(--m4-max) }}
+.p-m2 {{ stroke:var(--m2) }} .p-m4 {{ stroke:var(--m4) }} .p-m6 {{ stroke:var(--m6) }} .p-m4-pro {{ stroke:var(--m4-pro) }} .p-m4-max {{ stroke:var(--m4-max) }}
+.d-m2 {{ fill:var(--m2) }} .d-m4 {{ fill:var(--m4) }} .d-m6 {{ fill:var(--m6) }} .d-m4-pro {{ fill:var(--m4-pro) }} .d-m4-max {{ fill:var(--m4-max) }}
 .legend {{ display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.82rem; color:var(--mut); margin:4px 0 8px }} .legend i {{ display:inline-block; vertical-align:middle; margin-right:6px }}
 .pillk {{ width:22px; height:8px; border-radius:4px; background:var(--m4); opacity:.35 }} .dotk {{ width:8px; height:8px; border-radius:50%; background:var(--m4) }} .medk {{ width:14px; height:14px; border-radius:50%; background:var(--m4); border:3px solid var(--bg); box-shadow:0 0 0 1px var(--m4) }}
 table {{ width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 }} th,td {{ text-align:right; padding:7px 8px; border-bottom:1px solid var(--line); white-space:nowrap }}
 th:first-child, td:first-child {{ text-align:left }} th {{ color:var(--mut); font-weight:600 }} td b {{ color:var(--fg) }}
 .wrap {{ overflow-x:auto }} code {{ background:var(--card); padding:1px 6px; border-radius:5px; font-size:.88em }}
-.sw {{ display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; vertical-align:-1px }} .s-m2 {{ background:var(--m2) }} .s-m4 {{ background:var(--m4) }} .s-m4-pro {{ background:var(--m4-pro) }} .s-m4-max {{ background:var(--m4-max) }}
+.sw {{ display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; vertical-align:-1px }} .s-m2 {{ background:var(--m2) }} .s-m4 {{ background:var(--m4) }} .s-m6 {{ background:var(--m6) }} .s-m4-pro {{ background:var(--m4-pro) }} .s-m4-max {{ background:var(--m4-max) }}
 nav {{ display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 0; font-size:.95rem }} nav a {{ text-decoration:none; font-weight:600 }}
 footer {{ border-top:1px solid var(--line); margin-top:56px; padding-top:16px; color:var(--mut); font-size:.85rem }}
 </style></head><body>
 <header class="hero"><div class="in">
 <div class="brand"><img src="assets/logo-white.svg" alt="Codemagic" width="150" height="28"><span>build speeds</span></div>
-<h1>Apple silicon build speeds, November 2026</h1>
-<p class="sub1">How fast Mac mini M2, M4, M4 Pro and Mac Studio M4 Max build three real iOS projects on Codemagic.</p>
+<h1>Apple silicon build speeds</h1>
+<p class="sub1">How fast Mac mini M2, M4, M6, M4 Pro and Mac Studio M4 Max build three real iOS projects on Codemagic.</p>
 <a class="chip1" href="#method">Method v1</a></div></header>
 <main>
 <div class="tiles">{"".join(tiles)}</div>
@@ -233,11 +237,11 @@ footer {{ border-top:1px solid var(--line); margin-top:56px; padding-top:16px; c
 <ul>
 <li>Method: <a href="{REPO}/METHOD.md">METHOD.md</a>, and how to run: <a href="{REPO}/README.md">README</a>.</li>
 <li>Projects at pinned commits: <a href="{REPO}/apps/xcodebenchmark.md">XcodeBenchmark</a>, <a href="{REPO}/apps/signal-ios.md">Signal iOS</a>, <a href="{REPO}/apps/expensify.md">Expensify</a>.</li>
-<li>Workflows, one per machine type: <a href="{REPO}/workflows">workflows folder</a>.</li>
-<li>All runs: <a href="{REPO}/data/runs.csv">data/runs.csv</a>. Summary script: <code>python3 tools/summarize.py</code>.</li>
+<li>Workflows, one per machine type: <a href="{REPO}/workflows">workflows folder</a>, and for Mac mini M6 <a href="{REPO_M6}/workflows">M6 workflows</a>.</li>
+<li>All runs: <a href="{REPO}/data/runs.csv">data/runs.csv</a>, and for Mac mini M6 <a href="{REPO_M6}/data/runs.csv">its data file</a>. Summary script: <code>python3 tools/summarize.py</code>.</li>
 <li>Confirm the chip in the "Environment info" step of each build.</li>
 </ul></section>
-<footer>Measured 23 and 24 November 2026. Codemagic is a registered trademark of Nevercode Ltd.</footer>
+<footer>Measured in November and December 2026. Codemagic is a registered trademark of Nevercode Ltd.</footer>
 </main></body></html>
 """
     OUT.parent.mkdir(parents=True, exist_ok=True)
