@@ -10,4 +10,4 @@ workflows, the app references and the raw data, so you can repeat it.
 | [`2026-12-apple-silicon-m5-pro`](2026-12-apple-silicon-m5-pro) | Mac mini M5 Pro on the same three projects, same method. Results are on the same page |
 | [`2025-benchmarks`](2025-benchmarks) | Earlier iOS, Android and cross-provider benchmarks (September 2025) |
 
-Want to try the Mac Studio M4 Max or the Linux X4 machines? Use the [contact form](https://codemagic.io/contact/).
+Want to try the Mac mini M5 Pro, Mac Studio M4 Max or Linux X4 machines? Use the [contact form](https://codemagic.io/contact/).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the static results page (docs/index.html) from data/runs.csv of this folder of 2026-12-apple-silicon-m6 and of 2026-12-apple-silicon-m5-pro.
+"""Generate the static results page (docs/index.html) from data/runs.csv of this folder, of 2026-12-apple-silicon-m6 and of 2026-12-apple-silicon-m5-pro.
 
 Usage: python3 tools/build_site.py
 No dependencies. The output is a single self-contained HTML file with inline SVG charts.
@@ -118,14 +118,14 @@ def main():
     runs = load()
     S = {k: stats(v) for k, v in runs.items()}
 
-    # headline tiles: Mac mini M4 Pro and its speedup over M2 and M4
+    # headline tiles: Mac mini M5 Pro and its speedup over M2 and M4
     tiles = []
     for app, label, _ in APPS:
-        st, m2, m4 = S.get((app, "m4-pro")), S.get((app, "m2")), S.get((app, "m4"))
+        st, m2, m4 = S.get((app, "m5-pro")), S.get((app, "m2")), S.get((app, "m4"))
         if st:
             sub = " &middot; ".join(f"{o['med'] / st['med']:.1f}x faster than {n}" for o, n in ((m2, "M2"), (m4, "M4")) if o)
             tiles.append(f'<div class="tile"><div class="tl">{html.escape(label.split(" (")[0])}</div><div class="tn">{fmt(st["med"])}</div>'
-                         f'<div class="ts">{html.escape(MNAME["m4-pro"])}</div><div class="tc">{sub}</div></div>')
+                         f'<div class="ts">{html.escape(MNAME["m5-pro"])}</div><div class="tc">{sub}</div></div>')
 
     # speed ladder: median speedup against M2 per app
     ladder = []
