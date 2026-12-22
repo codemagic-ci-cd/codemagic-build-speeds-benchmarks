@@ -1,0 +1,16 @@
+app,machine,run,build_id,cores_available,build_seconds,tooling_seconds,npm_seconds,pods_seconds
+xcodebenchmark,m5-pro,1,6b2a531574cbd45ef40a9422,17,96.278,,,
+xcodebenchmark,m5-pro,2,6b2a549dc81fad9cd35887a1,17,98.369,,,
+xcodebenchmark,m5-pro,3,6b2a56292c77ea118c68566a,17,99.284,,,
+xcodebenchmark,m5-pro,4,6b2a58508df9842e9e75b0ed,17,102.529,,,
+xcodebenchmark,m5-pro,5,6b2a598480d06c0f0a8dc974,17,99.769,,,
+signal,m5-pro,1,6b2a549dd0c6ff2616e42500,17,70,,,
+signal,m5-pro,2,6b2a575bab2c7b6e029c97b1,17,81,,,
+signal,m5-pro,3,6b2a598466719d39f255cf8c,17,72,,,
+signal,m5-pro,4,6b2a5b388359b917331902db,17,71,,,
+signal,m5-pro,5,6b2a5ceb3c9bb4557c9a30f9,17,70,,,
+expensify,m5-pro,1,6b2a549d638fb9ebe79f12cc,17,263,3,72,300
+expensify,m5-pro,2,6b2a59846ed2a2fb09354b93,17,268,3,73,253
+expensify,m5-pro,3,6b2a5b384f0ad49eff657a41,17,242,3,169,236
+expensify,m5-pro,4,6b2a5e5e12842573fd01591f,17,239,3,68,136
+expensify,m5-pro,5,6b2a5fd1621068184d0ecdac,17,233,3,72,131
